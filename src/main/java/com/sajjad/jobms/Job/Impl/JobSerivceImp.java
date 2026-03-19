@@ -27,8 +27,9 @@ public class JobSerivceImp implements JobService {
     RestTemplate restTemplate;
     private CompanyClient companyClient;
 
-    public JobSerivceImp(JobRepository jobRepository) {
+    public JobSerivceImp(JobRepository jobRepository,CompanyClient companyClient) {
         this.jobRepository = jobRepository;
+        this.companyClient=companyClient;
     }
 
     @Override
