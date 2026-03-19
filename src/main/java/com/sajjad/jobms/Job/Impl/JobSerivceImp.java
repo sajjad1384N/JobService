@@ -3,6 +3,7 @@ import com.sajjad.jobms.Job.DTO.JobDTO;
 import com.sajjad.jobms.Job.Job;
 import com.sajjad.jobms.Job.JobRepository;
 import com.sajjad.jobms.Job.JobService;
+import com.sajjad.jobms.Job.client.CompanyClient;
 import com.sajjad.jobms.Job.external.Company;
 import com.sajjad.jobms.Job.external.Review;
 import com.sajjad.jobms.Job.mapper.JobMapper;
@@ -24,9 +25,11 @@ public class JobSerivceImp implements JobService {
    // private long nextid=1l;
     @Autowired
     RestTemplate restTemplate;
+    private CompanyClient companyClient;
 
-    public JobSerivceImp(JobRepository jobRepository) {
+    public JobSerivceImp(JobRepository jobRepository,CompanyClient companyClient) {
         this.jobRepository = jobRepository;
+        this.companyClient=companyClient;
     }
 
     @Override
@@ -38,7 +41,7 @@ public class JobSerivceImp implements JobService {
  private JobDTO convertToDto(Job job){
 
 
-     Company company= restTemplate.getForObject("http://COMPANY-SERVICE/api/companies/1"+job.getCompanyId(), Company.class);
+     Company company=companyClient.getCompany(job.getCompanyId());
            ResponseEntity<List<Review>>reviewRespons= restTemplate.exchange("http://localhost:9090/companies/1/reviews/1 " + job.getCompanyId(), HttpMethod.GET, null, new ParameterizedTypeReference<List<Review>>() {
                        });
            List<Review>reviews=reviewRespons.getBody();
